@@ -16,17 +16,24 @@ ENTRY = (
 )
 
 
-def check_gate(text):
-    """Return True only if the entry satisfies the sealed gate."""
+def validate(text):
+    """Check the entry against the sealed gate; True when it passes."""
     if not isinstance(text, str):
         return False
-    if not (1 <= len(text) <= 180):
+    if len(text) < 1 or len(text) > 180:
         return False
-    if not text.strip():
+    if text.strip() == "":
         return False
-    if text.count(".") != 1 or not text.endswith("."):
+    if text.count(".") != 1:
+        return False
+    if not text.endswith("."):
         return False
     return True
+
+
+def check_gate(text):
+    """Gate entry point: delegates every check to validate()."""
+    return validate(text)
 
 
 def main():
